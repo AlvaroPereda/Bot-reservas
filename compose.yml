@@ -1,0 +1,9 @@
+services:
+  bot:
+    build: .
+    image: deskbird
+    shm_size: 1gb
+    env_file: .env
+    volumes:
+      - ${CHROMIUM_PROFILE_HOST:-./chromium}:/app/temp/user/chromium
+      - ./settings.py:/app/settings.py
